@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortescue’s Frozen Grimoire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:wght@400;600&display=swap">
+<style>
+:root{--night:#14162B;--mist:#EFE6CF;--muted:#B4B0CE;--gold:#D9AE4C;--parch:#EBDDBA;--ink:#2A1F14;--crimson:#8E2A2A;--emerald:#2E6B4F;--sapphire:#34559A;--amber:#C9962B;--line:#3a3763}
+*{box-sizing:border-box}
+body{margin:0;color:var(--mist);font:18px/1.55 "EB Garamond",Georgia,serif;background:var(--night);
+ background-image:radial-gradient(circle at 20% 30%,rgba(217,174,76,.35) 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,rgba(239,230,207,.25) 0 1px,transparent 2px),radial-gradient(circle at 45% 85%,rgba(217,174,76,.25) 0 1px,transparent 2px);
+ background-size:190px 190px,260px 260px,330px 330px}
+h1,h2,h3,.num,.seal,.price{font-family:Cinzel,"Trajan Pro",Georgia,serif;font-weight:600;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 40px}
+.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:30px 0 18px}
+h1{font-size:clamp(1.6rem,4vw,2.5rem);color:var(--gold);text-wrap:balance}
+.sub{margin:2px 0 0;color:var(--muted)}
+.pill{margin-left:auto;display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:1rem}
+.dot{width:10px;height:10px;border-radius:50%;background:#e07a6a}.pill.on .dot{background:#6fd19b}
+.twinkle{transform-origin:50% 50%;animation:tw 2.8s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.7) rotate(20deg);opacity:.6}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:6px 0 28px}
+.stat{padding:14px 18px;border-left:1px solid var(--line)}.stat:first-child{border-left:0}
+.num{font-size:1.8rem;color:var(--gold);overflow-wrap:anywhere}.lbl{color:var(--muted);font-size:1rem}
+.grid{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+h2{font-size:1.25rem;color:var(--gold)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.hint{color:var(--muted);margin:0 0 16px;font-size:1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.scroll,.panel{position:relative;background:var(--parch);color:var(--ink);border:1px solid #BFA56E;border-radius:6px 16px 6px 16px;box-shadow:0 12px 24px -14px #000,inset 0 0 28px rgba(150,110,40,.25)}
+.scroll{padding:18px 18px 14px}.panel{padding:18px;margin-bottom:22px}
+.panel h2{color:#5a3d0e;margin-bottom:10px}
+.scroll h3{font-size:1.08rem;padding-right:58px;overflow-wrap:anywhere}
+.price{font-size:1.5rem;color:#6b4a12;margin:6px 0 10px}
+.seal{position:absolute;top:12px;right:12px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;color:#f6e7c5;background:radial-gradient(circle at 35% 30%,#b24545,var(--crimson) 60%,#5e1a1a);box-shadow:0 2px 4px rgba(0,0,0,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chip{border:0;border-radius:999px;padding:3px 12px;font:inherit;font-size:.95rem;cursor:pointer}
+.h0{background:var(--crimson);color:#fbefd0}.h1{background:var(--emerald);color:#f0f7ee}.h2{background:var(--sapphire);color:#eef2fb}.h3{background:var(--amber);color:#2A1F14}
+.chip:hover{filter:brightness(1.15)}
+.acts{display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed #b39a64}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--gold);color:#241a0a;border:0;border-radius:4px;padding:6px 14px;font-weight:600;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid #6b4a12;color:#4a3410}.btn.danger{background:transparent;border:1px solid #8a2222;color:#8a2222}
+input,select{font:inherit;width:100%;padding:6px 10px;border:1px solid #a78d55;border-radius:4px;background:#f7eed6;color:var(--ink)}
+.row{display:flex;gap:8px;margin-bottom:12px}
+.f{display:block;margin:10px 0 4px;font-weight:600}
+.fl{display:flex;align-items:center}.x{background:none;border:0;color:#8a2222;font-size:1.2rem;padding:0 6px}
+.pick{display:inline-flex;gap:5px;align-items:center;background:#f7eed6;border:1px solid #a78d55;border-radius:999px;padding:2px 10px;cursor:pointer}.pick input{width:auto}
+.note{background:#26244a;border:1px solid var(--gold);padding:12px 14px;border-radius:6px;margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.note.err{border-color:#e07a6a}
+.empty{color:var(--muted);grid-column:1/-1}
+.log{margin-top:34px}.log ol{margin:8px 0 0;padding:0;list-style:none;font:.9rem ui-monospace,Consolas,monospace}
+.log li{padding:4px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap}
+.m{font-weight:700;color:var(--gold);min-width:60px}.ok{color:#6fd19b}.bad{color:#f0907f}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--gold);color:#241a0a;padding:10px 18px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+#toast.show{opacity:1}
+:focus-visible{outline:2px solid #fff;box-shadow:0 0 0 5px #6a4bd1}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(3){border-left:0}.pill{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.twinkle{animation:none}#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><path d="M16 28h26L29 54z" fill="#C9962B"/><circle cx="29" cy="22" r="12" fill="#EBDDBA"/><circle cx="23" cy="25" r="6" fill="#8E2A2A"/><path class="twinkle" d="M46 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#D9AE4C"/></svg>
+ <div><h1>Fortescue’s Frozen Grimoire</h1><p class="sub">Every ice-cream and flavour on the menu, kept in PostgreSQL.</p></div>
+ <div class="pill" id="status"><span class="dot"></span><span id="statusText">Checking API</span></div>
+</header>
+<section class="stats" id="stats" aria-label="Summary"></section>
+<div class="grid">
+ <main>
+  <div class="head"><h2>The menu</h2>
+   <form class="row" id="findIc" style="margin:0;max-width:300px"><input id="findIcName" placeholder="Exact ice-cream name" aria-label="Find ice-cream by name" required><button class="btn">Find</button></form></div>
+  <p class="hint">Select a flavour to see every ice-cream that uses it, or press Show flavours on a scroll.</p>
+  <div id="banner"></div>
+  <div class="cards" id="cards"></div>
+ </main>
+ <aside>
+  <section class="panel"><h2>Ingredients</h2>
+   <form class="row" id="findFl"><input id="findFlName" placeholder="Exact flavour name" aria-label="Find flavour by name" required><button class="btn ghost">Find</button></form>
+   <ul class="chips" id="flavours"></ul>
+   <form class="row" id="addFl" style="margin:14px 0 0"><input id="newFl" placeholder="New flavour" aria-label="New flavour name" required><button class="btn">Add</button></form>
+  </section>
+  <section class="panel"><h2>Brew a new ice-cream</h2>
+   <form id="addIc">
+    <label class="f" for="icName">Name</label><input id="icName" required>
+    <label class="f" for="icPrice">Price</label><input id="icPrice" type="number" min="0" step="0.01" required>
+    <label class="f" for="icCat">Category</label><select id="icCat"></select>
+    <span class="f">Flavours</span><div class="chips" id="pickFl"></div>
+    <p style="margin:16px 0 0"><button class="btn">Add ice-cream</button></p>
+   </form>
+  </section>
+ </aside>
+</div>
+<section class="log"><h2>Owl post log</h2><p class="hint">Each request this page sends to the API, newest first.</p><ol id="log"></ol></section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const BASE = location.protocol === 'file:' ? 'http://localhost:8080/api' : '/api';
+const CUR = '₹';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc = encodeURIComponent;
+const state = { ic: [], fl: [], filter: null, banner: '' };
+const logs = [];
+let toastTimer;
+
+function toast(t){ const e=$('#toast'); e.textContent=t; e.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>e.classList.remove('show'),3200); }
+function setStatus(on){ $('#status').classList.toggle('on',on); $('#statusText').textContent = on ? 'API connected' : 'API offline'; }
+function addLog(m,p,s,ms){ logs.unshift({m,p,s,ms}); logs.length = Math.min(logs.length,8);
+  $('#log').innerHTML = logs.map(l=>`<li><span class="m">${l.m}</span><span>/api${esc(l.p)}</span><span class="${l.s<400?'ok':'bad'}">${l.s}</span><span>${l.ms} ms</span></li>`).join(''); }
+
+async function api(method, path, body){
+  const t = performance.now(); let res;
+  try { res = await fetch(BASE+path, { method, headers: body ? {'Content-Type':'application/json'} : undefined, body: body ? JSON.stringify(body) : undefined }); }
+  catch(e){ addLog(method,path,'offline',0); setStatus(false); throw new Error('offline'); }
+  addLog(method,path,res.status,Math.round(performance.now()-t)); setStatus(true);
+  if(!res.ok){ const e=new Error('HTTP '+res.status); e.status=res.status; throw e; }
+  return (res.headers.get('content-type')||'').includes('json') ? res.json() : res.text();
+}
+
+const money = p => CUR + Number(p).toFixed(2).replace(/\.00$/,'');
+const chip = f => `<button class="chip h${f.id%4}" data-fl="${esc(f.name)}" title="Show ice-creams with ${esc(f.name)}">${esc(f.name)}</button>`;
+
+function renderStats(){
+  const n = state.ic.length, avg = n ? state.ic.reduce((a,i)=>a+Number(i.price||0),0)/n : 0;
+  const top = state.ic.slice().sort((a,b)=>b.flavours.length-a.flavours.length)[0];
+  const s = [[n,'Ice-creams'],[state.fl.length,'Flavours'],[n?money(avg.toFixed(2)):'-','Average price'],[top?top.name:'-','Most flavours']];
+  $('#stats').innerHTML = s.map(x=>`<div class="stat"><div class="num">${esc(x[0])}</div><div class="lbl">${x[1]}</div></div>`).join('');
+}
+function renderCards(){
+  const list = state.filter ? state.filter.items : state.ic;
+  $('#banner').innerHTML = state.banner;
+  $('#cards').innerHTML = list.length ? list.map(i=>`<article class="scroll">
+    <span class="seal">${esc(i.category?.name || 'Menu')}</span><h3>${esc(i.name)}</h3><div class="price">${money(i.price)}</div>
+    <ul class="chips">${i.flavours.map(f=>`<li>${chip(f)}</li>`).join('') || '<li>No flavours linked</li>'}</ul>
+    <div class="acts"><button class="btn ghost" data-show="${esc(i.name)}">Show flavours</button><button class="btn danger" data-del-ic="${i.id}" data-name="${esc(i.name)}">Delete</button></div></article>`).join('')
+    : `<p class="empty">${state.filter ? 'No ice-creams use this flavour.' : 'No ice-creams yet. Add the first one with the form.'}</p>`;
+}
+function renderSide(){
+  $('#flavours').innerHTML = state.fl.length ? state.fl.map(f=>`<li class="fl">${chip(f)}<button class="x" data-del-fl="${f.id}" data-name="${esc(f.name)}" aria-label="Delete flavour ${esc(f.name)}">×</button></li>`).join('') : '<li>No flavours yet.</li>';
+  $('#pickFl').innerHTML = state.fl.map(f=>`<label class="pick"><input type="checkbox" value="${f.id}">${esc(f.name)}</label>`).join('');
+  const cats = new Map([[1,'Cone'],[2,'Cup']]);
+  state.ic.forEach(i=>{ if(i.category?.name) cats.set(i.category.id,i.category.name); });
+  $('#icCat').innerHTML = [...cats].map(([id,n])=>`<option value="${id}">${esc(n)}</option>`).join('');
+}
+function clearView(){ state.filter = null; state.banner = ''; renderCards(); }
+
+async function load(){
+  try {
+    [state.ic, state.fl] = await Promise.all([api('GET','/icecreams'), api('GET','/flavours')]);
+    state.filter = null; state.banner = '';
+  } catch(e){
+    state.banner = `<div class="note err"><span>Cannot reach the API at ${esc(BASE)}. Start the Spring Boot app in IntelliJ, then reload.</span><button class="btn" data-reload>Reload</button></div>`;
+  }
+  renderStats(); renderSide(); renderCards();
+}
+async function act(fn, ok, fail){
+  try { await fn(); if(ok) toast(ok); await load(); }
+  catch(e){ if(e.message!=='offline') toast(fail || 'That did not work. Check the values and try again.'); else renderCards(); }
+}
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const d = b.dataset;
+  if('reload' in d) return load();
+  if('clear' in d) return clearView();
+  if(d.fl){
+    try { const items = await api('GET',`/flavours/${enc(d.fl)}/icecreams`);
+      state.filter = {items}; state.banner = `<div class="note"><span>Ice-creams that contain ${esc(d.fl)}: ${items.length}</span><button class="btn" data-clear>Show all</button></div>`; renderCards(); } catch(err){ if(err.message!=='offline') toast('Could not load that flavour.'); }
+  }
+  if(d.show){
+    try { const fl = await api('GET',`/icecreams/${enc(d.show)}/flavours`);
+      state.banner = `<div class="note"><span>Flavours in ${esc(d.show)}:</span><span class="chips">${fl.map(f=>`<span class="chip h${f.id%4}">${esc(f.name)}</span>`).join('')||'none'}</span><button class="btn" data-clear>Dismiss</button></div>`; renderCards(); } catch(err){ if(err.message!=='offline') toast('Could not load flavours.'); }
+  }
+  if(d.delIc && confirm(`Delete the ice-cream “${d.name}”?`)) act(()=>api('DELETE','/icecreams/'+d.delIc),'Ice-cream deleted');
+  if(d.delFl && confirm(`Delete the flavour “${d.name}”? It is removed from every ice-cream that uses it.`)) act(()=>api('DELETE','/flavours/'+d.delFl),'Flavour deleted');
+});
+
+$('#addFl').addEventListener('submit', e => { e.preventDefault(); const name=$('#newFl').value.trim();
+  act(()=>api('POST','/flavours',{name}),'Flavour added','Could not add the flavour. Flavour names must be unique.'); e.target.reset(); });
+$('#addIc').addEventListener('submit', e => { e.preventDefault();
+  const body = { name:$('#icName').value.trim(), price:Number($('#icPrice').value), category:{id:Number($('#icCat').value)},
+    flavours:[...document.querySelectorAll('#pickFl input:checked')].map(c=>({id:Number(c.value)})) };
+  act(()=>api('POST','/icecreams',body),'Ice-cream added','Could not add the ice-cream. Names must be unique.'); e.target.reset(); });
+$('#findIc').addEventListener('submit', async e => { e.preventDefault(); const n=$('#findIcName').value.trim();
+  try { const i = await api('GET','/icecreams/name/'+enc(n)); state.filter={items:[i]}; state.banner=`<div class="note"><span>Found ${esc(i.name)}.</span><button class="btn" data-clear>Show all</button></div>`; renderCards(); }
+  catch(err){ if(err.status===404) toast(`No ice-cream named “${n}”.`); } });
+$('#findFl').addEventListener('submit', async e => { e.preventDefault(); const n=$('#findFlName').value.trim();
+  try { const f = await api('GET','/flavours/name/'+enc(n)); state.banner=`<div class="note"><span>Flavour found: ${esc(f.name)} (id ${f.id}).</span><span class="chips">${chip(f)}</span><button class="btn" data-clear>Dismiss</button></div>`; renderCards(); }
+  catch(err){ if(err.status===404) toast(`No flavour named “${n}”.`); } });
+
+load();
+</script>
+</body>
+</html>
